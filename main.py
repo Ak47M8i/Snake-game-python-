@@ -37,6 +37,10 @@ UP    = ( 0, -1)
 DOWN  = ( 0,  1)
 LEFT  = (-1,  0)
 RIGHT = ( 1,  0)
+w    = ( 0, -1)
+S  = ( 0,  1)
+A  = (-1,  0)
+D = ( 1,  0)
 
 # States
 STATE_MENU     = "menu"
@@ -295,7 +299,7 @@ class SnakeGame:
                 if event.type == pygame.KEYDOWN:
 
                     if self.state == STATE_MENU:
-                        if event.key in (pygame.K_LEFT, pygame.K_a):
+                        if event.key in (pygame.K_LEFT , pygame.K_a):
                             self.sel = (self.sel - 1) % len(DIFF_ORDER)
                         elif event.key in (pygame.K_RIGHT, pygame.K_d):
                             self.sel = (self.sel + 1) % len(DIFF_ORDER)
@@ -306,6 +310,7 @@ class SnakeGame:
                         elif event.key == pygame.K_q:
                             save_high_score(self.high_score)
                             pygame.quit(); sys.exit()
+
 
                     elif self.state == STATE_PLAYING:
                         if event.key in (pygame.K_p, pygame.K_ESCAPE):
